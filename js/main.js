@@ -144,7 +144,7 @@
   const impTxt = $('#imp-txt'), frases = $$('.fr', impTxt);
   const marcarFrases = (p) => {
     impTxt.classList.toggle('vivo', p > 0.2);
-    const n = p > 0.7 ? 3 : p > 0.45 ? 2 : p > 0.2 ? 1 : 0;
+    const n = Math.min(frases.length, p > 0.5 ? 2 : p > 0.2 ? 1 : 0);
     frases.forEach((s, j) => { s.classList.toggle('on', j < n); s.classList.toggle('agora', j === n - 1); });
   };
   // na tela estreita o texto é uma faixa que sobe por cima da abertura no fim do trilho: a montagem termina antes dela
