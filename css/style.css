@@ -1,8 +1,5 @@
-/* Studio Orofacial · v4 (17/12/2026): "peça por peça, com segurança".
-   Cores da clínica: petróleo + mármore/branco, com brilho perolado. Distribuição da referência
-   "Vetra" (abertura escura e centralizada, horizonte de luz, painel grande) com os detalhes da "Aurelia" (grade fina
-   com marcadores, anotações com fio, cartões de canto grande). Fontes: Zodiak + Switzer. Abre escura (referência).
-   Movimento só em transform e opacity; o vidro só na barra do topo. */
+/* Studio Orofacial · estilos: petróleo, mármore e pérola; fontes Zodiak + Switzer; abre na versão escura.
+   Movimento só em transform e opacity. */
 
 :root {
   --petroleo: #0A2C33;          /* versão mais escura (17/12): antes #0E3B43 */
@@ -99,7 +96,7 @@ button { background: none; border: 0; cursor: pointer; }
 .brilho-txt::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%); mix-blend-mode: overlay; transform: translateX(-110%); animation: feixe 4.2s cubic-bezier(.4, 0, .2, 1) infinite; }
 @keyframes feixe { 0%, 35% { transform: translateX(-110%); } 75%, 100% { transform: translateX(110%); } }
 
-/* grade fina com marcadores nos cantos (detalhe da referência Aurelia) */
+/* grade fina com marcadores nos cantos */
 .grade { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 .grade i { position: absolute; background: var(--linha); }
 .g-v { top: 0; bottom: 0; width: 1px; }
@@ -253,7 +250,7 @@ button { background: none; border: 0; cursor: pointer; }
 .k2 { right: 9%; top: 8%; width: clamp(120px, 13vw, 200px); aspect-ratio: 9 / 16; }
 .k3 { right: 17%; bottom: 6%; width: clamp(130px, 13vw, 200px); aspect-ratio: 9 / 15; }
 .k3 img { object-position: 50% 62%; }
-/* anotação com fio e marcador (Aurelia) */
+/* anotação com fio e marcador */
 .nota-fio { position: absolute; white-space: nowrap; font: 500 13px/1 var(--sans); color: var(--sub); padding-left: 0; }
 .nota-fio::before { content: ''; position: absolute; top: 50%; height: 1px; width: 46px; background: var(--sub); opacity: .6; }
 .nota-fio::after { content: ''; position: absolute; top: calc(50% - 4px); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--sub); opacity: .8; }
@@ -338,7 +335,6 @@ button { background: none; border: 0; cursor: pointer; }
 .bolhas-ctrl .anel-dica { color: var(--sub); }
 .bolhas-ctrl .anel-dica b { color: var(--texto); }
 .prova-data { margin-top: 18px; padding: 0 var(--gut); font-size: 13px; color: var(--sub); }
-.rep-aval { padding: 32px var(--gut) 0; display: grid; gap: 20px; max-width: 900px; }
 
 /* ---------------------------------------------------------------- agendar: formulário em etapas */
 .agendar { background: var(--fundo); padding: 0 var(--gut) clamp(80px, 12vh, 130px); }

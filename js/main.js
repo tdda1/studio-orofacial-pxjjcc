@@ -56,11 +56,6 @@
     const img = t.foto ? `<img src="assets/fotos/${t.foto}" alt="${t.alt}" width="700" height="800" loading="lazy" decoding="async">` : '';
     return `<article class="bolha" style="--d:${60 + t.n * 26}px"><div class="bolha-in ${cls}" style="--t:${5 + (i % 3) * 1.3}s;--atraso:-${i * 0.9}s">${img}<p class="tema-n">${t.n}</p><p class="tema-leg">avaliações citam</p><p class="tema-nome">${t.nome}</p></div></article>`;
   }).join('');
-  if (D.avaliacoesTranscritas) {
-    const box = $('#rep-aval');
-    box.innerHTML = D.avaliacoes.map((a) => `<blockquote>“${a.texto}”<cite>Avaliação no Google, ${a.quando}</cite></blockquote>`).join('');
-    box.hidden = false;
-  }
 
   /* =============================================================== tema claro e escuro: a troca abre em círculo */
   const FUNDO = { escuro: '#071D22', claro: '#F6F5F2' };
@@ -333,7 +328,7 @@
     const rotular = (el) => {
       let txt = '', sobre = false;
       const card = el.closest('.card');
-      if (card) txt = card.classList.contains('frente') ? 'Abrir' : 'Girar';   // nunca "Ver" (proibido pelo padrão)
+      if (card) txt = card.classList.contains('frente') ? 'Abrir' : 'Girar';
       else { const d = el.closest('[data-cursor]'); if (d) txt = d.dataset.cursor; else if (el.closest('a, button, label, [role="button"]')) sobre = true; }
       if (txt !== rotAtual) { rotAtual = txt; if (txt) cTxt.textContent = txt; cursor.classList.toggle('rotulo', !!txt); }
       cursor.classList.toggle('sobre', sobre);
@@ -506,7 +501,7 @@
 
   /* =============================================================== carregamento (progresso real) + vinheta */
   const vin = $('#vinheta');
-  const marco = (nome) => { window.__marcos = Object.assign(window.__marcos || {}, { [nome]: Math.round(performance.now()) }); };   // lidos pelo teste real de navegação
+  const marco = (nome) => { window.__marcos = Object.assign(window.__marcos || {}, { [nome]: Math.round(performance.now()) }); };   // marcos de tempo da página
   const fimVinheta = () => { if (vin && vin.isConnected) vin.remove(); travar(false); marco('vinhetaFim'); try { sessionStorage.setItem('sof-vinheta', '1'); } catch (e) { /* sem armazenamento */ } };
   const jaViu = raiz.classList.contains('ja-viu');
   if (!vin) entradaCapa();

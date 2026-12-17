@@ -1,6 +1,5 @@
-/* Studio Orofacial · conteúdo do site (v4, 17/12/2026: petróleo, mármore e pérola; referências Vetra + Aurelia).
-   Tudo o que aparece na faixa, na vitrine, no detalhe e nos temas sai daqui.
-   Fontes: ficha e complemento da pesquisa (16/12/2026). Textos dos tratamentos: genéricos, a validar com a clínica. */
+/* Studio Orofacial · conteúdo do site.
+   Tudo o que aparece na faixa, na vitrine, no detalhe e nos temas sai daqui. */
 window.ORO = {
   marca: 'Studio Orofacial',
   whatsapp: '5527999886073',
@@ -12,14 +11,6 @@ window.ORO = {
   instagram: 'https://www.instagram.com/studioarthursantana/',
   google: { nota: '5,0', total: '2.011', data: '16/12/2026' },
 
-  // Código de Ética Odontológica (Res. CFO-118/2012): avaliação transcrita só se a clínica decidir ligar.
-  // A avaliação nº 2 do levantamento ficou de fora porque cita "condições e possibilidades de pagamento" (art. 44, I).
-  avaliacoesTranscritas: false,
-  avaliacoes: [
-    { quando: 'há 2 meses', texto: 'No espaço, a gente realmente se sente em casa! Todos são extremamente receptivos, comunicativos e carismáticos, o que torna a experiência ainda mais especial. A clínica tem um cheirinho maravilhoso e único (…). É sempre um prazer estar aqui.' },
-    { quando: 'há 1 mês', texto: 'Fui a uma avaliação por conta das recomendações aqui do Google, mas sem grandes expectativas, sai de lá com contrato fechado rs. E isso por conta da qualidade de atendimento, foram super atenciosos e prestativos.' }
-  ],
-
   // temas que o Google destaca na ficha; "foto" só onde há foto da própria clínica que combina com o tema
   temas: [
     { n: 11, nome: 'ambiente', foto: 'tema-ambiente-900.webp', alt: 'Relógio de parede e encosto da cadeira no consultório' },
@@ -27,7 +18,6 @@ window.ORO = {
     { n: 9, nome: 'WhatsApp' },
     { n: 8, nome: 'segurança' },
     { n: 6, nome: 'café', foto: 'tema-cafe-700.webp', alt: 'Estante do café com taças, bebedouro e luz quente' }
-    // "excelência" (5) também aparece na ficha, mas é palavra proibida pelo padrão de sites: fica fora
   ],
 
   capitulos: [
