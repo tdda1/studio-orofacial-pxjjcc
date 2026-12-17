@@ -81,7 +81,7 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401&f[]=switzer@400,500,600&display=swap&v=studio-orofacial" rel="stylesheet">
 <link rel="preload" as="image" href="assets/implante/1280/q001.webp" imagesrcset="assets/implante/720/q001.webp 720w, assets/implante/1280/q001.webp 1280w" imagesizes="(max-width: 760px) 300px, 520px">
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=25">
 <noscript><style>.vinheta{display:none}</style></noscript>
 </head>
 <body>
@@ -110,6 +110,7 @@
     <a class="marca" href="#inicio" data-ir aria-label="Studio Orofacial, início">STUDIO <span>OROFACIAL</span></a>
     <nav class="menu" id="menu" aria-label="Seções">
       <i class="menu-pilula" id="menu-pilula" aria-hidden="true"></i>
+      <a href="#clinica" data-ir data-sec="clinica">A clínica</a>
       <a href="#tratamentos" data-ir data-sec="tratamentos">Tratamentos</a>
       <a href="#avaliacoes" data-ir data-sec="avaliacoes">Avaliações</a>
       <a href="#onde" data-ir data-sec="onde">Onde e quando</a>
@@ -129,9 +130,10 @@
 <div class="painel" id="painel" hidden>
   <nav aria-label="Menu">
     <a href="#inicio" data-ir data-sec="inicio"><small>01</small>Início</a>
-    <a href="#tratamentos" data-ir data-sec="tratamentos"><small>02</small>Tratamentos</a>
-    <a href="#avaliacoes" data-ir data-sec="avaliacoes"><small>03</small>Avaliações</a>
-    <a href="#onde" data-ir data-sec="onde"><small>04</small>Onde e quando</a>
+    <a href="#clinica" data-ir data-sec="clinica"><small>02</small>A clínica</a>
+    <a href="#tratamentos" data-ir data-sec="tratamentos"><small>03</small>Tratamentos</a>
+    <a href="#avaliacoes" data-ir data-sec="avaliacoes"><small>04</small>Avaliações</a>
+    <a href="#onde" data-ir data-sec="onde"><small>05</small>Onde e quando</a>
   </nav>
 </div>
 
@@ -166,6 +168,14 @@
   </dl>
   <p class="rolar" aria-hidden="true"><i></i>role para montar</p>
 </section>
+<!-- o texto da montagem: na tela larga fica à direita do implante e acende frase por frase com a rolagem;
+     nas outras, é uma faixa logo depois da abertura -->
+<div class="imp-txt" id="imp-txt">
+  <div class="imp-bloco">
+    <h2 class="imp-tit">Implantes <em>dentários</em></h2>
+    <p class="imp-p"><span class="fr">São alternativas para a substituição de um ou mais dentes perdidos, tanto em áreas anteriores com muita necessidade estética quanto nos casos de pacientes totalmente desdentados e que usam dentaduras.</span> <span class="fr">Foco no planejamento das reabilitações orais com uso de tecnologia 3D e realização de cirurgias guiadas de implantes dentários.</span> <span class="fr">O guia cirúrgico é um tipo de molde utilizado pelo dentista durante a instalação de implantes dentários.</span></p>
+  </div>
+</div>
 </div>
 
 <!-- faixa que corre com os seis tratamentos (decorativa) -->
@@ -180,7 +190,35 @@
   <h2 class="mani-txt" id="mani-txt">Aqui começa o seu novo <em>sorriso</em>.</h2>
 </section>
 
-<!-- 3. TRATAMENTOS: painel grande com a galeria curva para arrastar -->
+<!-- 3. A CLÍNICA: o lema, o que a clínica usa e o dia a dia, numa placa de mármore com uma luz só -->
+<section class="clinica" id="clinica" data-secao>
+  <div class="cl-grade">
+    <div class="cl-cab">
+      <p class="etq">A clínica</p>
+      <h2 class="tit">Tratamento <em>humanitário</em>.</h2>
+      <figure class="cl-foto"><img src="assets/fotos/fecho-circulo-880.webp" alt="Chocolates de cortesia sobre o guardanapo com o símbolo da clínica" width="880" height="876" loading="lazy" decoding="async"></figure>
+      <p class="cl-epao"><span>Clínica inscrita no CRO-ES</span><b>EPAO-2405</b></p>
+    </div>
+    <div class="cl-corpo">
+      <div class="cl-placa">
+        <p class="cl-rot">O que a clínica usa</p>
+        <ol class="cl-tec">
+          <li><b>01</b><h3>Câmera intraoral</h3><p>A câmera intraoral é um dispositivo de imagem capaz de registrar fotos e vídeos na cavidade bucal em alta resolução.</p></li>
+          <li><b>02</b><h3>Luz ultravioleta</h3><p>Atua principalmente como um sistema bactericida e esterilizante, impedindo a reprodução de microrganismos como vírus, fungos e bactérias.</p></li>
+          <li><b>03</b><h3>Laserterapia</h3><p>Tem a função de bioestimular as células danificadas do nosso corpo para reparação de tecidos.</p></li>
+          <li><b>04</b><h3>Realização de implantes com guias cirúrgicos</h3><p>O guia cirúrgico é um tipo de molde utilizado pelo dentista durante a instalação de implantes dentários.</p></li>
+        </ol>
+      </div>
+      <p class="cl-rot cl-rot-dia">No dia a dia</p>
+      <ul class="cl-dia">
+        <li>Ambientes climatizados e smart TVs em todos os consultórios para conforto e bem-estar em todos os momentos.</li>
+        <li>Check-up digital realizado com uma câmera intraoral que permite o aumento em até 60 vezes da imagem vista a olho nu.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. TRATAMENTOS: painel grande com a galeria curva para arrastar -->
 <section class="trat" id="tratamentos" data-secao>
   <div class="trat-painel">
     <div class="trat-cab">
@@ -204,7 +242,7 @@
   </div>
 </section>
 
-<!-- 4. AVALIAÇÕES: os temas que o Google destaca, em bolhas para arrastar -->
+<!-- 5. AVALIAÇÕES: os temas que o Google destaca, em bolhas para arrastar -->
 <section class="prova" id="avaliacoes" data-secao>
   <div class="prova-cab">
     <p class="etq">Avaliações no Google</p>
@@ -222,14 +260,22 @@
   <p class="prova-data">Temas, nota e total conferidos na ficha do Google em 16/12/2026.</p>
 </section>
 
-<!-- 5. AGENDAR: formulário em etapas que monta a mensagem e abre o WhatsApp -->
+<!-- 6. AGENDAR: formulário em etapas que monta a mensagem e abre o WhatsApp -->
 <section class="agendar" id="agendar" data-secao>
   <div class="ag-card">
     <div class="ag-intro">
       <p class="etq">Pelo WhatsApp da clínica</p>
       <h2 class="tit">A avaliação começa com uma <em>conversa</em>.</h2>
       <p class="ag-p">Escolha o tratamento e o período: a mensagem sai pronta para você enviar.</p>
-      <figure class="ag-circulo"><img src="assets/fotos/fecho-circulo-880.webp" alt="Chocolates sobre o guardanapo com o símbolo da clínica, na bandeja de cortesia" width="880" height="876" loading="lazy" decoding="async"></figure>
+      <div class="ag-passos">
+        <p class="ag-passos-tit">Como é a primeira avaliação</p>
+        <ol>
+          <li><b>01</b><span><strong>Conversa</strong>Você conta o que sente e o que procura.</span></li>
+          <li><b>02</b><span><strong>Exame clínico</strong>O dentista examina a boca e, se for preciso, pede exames de imagem.</span></li>
+          <li><b>03</b><span><strong>Planejamento</strong>Com o exame em mãos, a clínica estuda as opções para o seu caso.</span></li>
+          <li><b>04</b><span><strong>Plano de tratamento</strong>Você recebe o plano com as etapas e decide com calma.</span></li>
+        </ol>
+      </div>
       <p class="ag-privado">Nada fica guardado no site.</p>
     </div>
     <form class="ag-form" id="ag-form" novalidate>
@@ -247,7 +293,8 @@
 
 </main>
 
-<!-- 6. RODAPÉ: onde e quando, contato, redes, responsável técnico e o nome gigante -->
+<!-- 7. RODAPÉ: onde e quando (endereço, horário e telefone uma vez só), depois a clínica, o responsável técnico,
+     a navegação, os canais e o nome gigante -->
 <footer class="rod" id="onde" data-secao>
   <div class="rod-grade">
     <figure class="onde-foto"><img src="assets/fotos/onde-fachada-800.webp" srcset="assets/fotos/onde-fachada-800.webp 800w, assets/fotos/onde-fachada-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 560px" alt="Letreiro da clínica na fachada: Studio Orofacial, clínica odontológica" width="800" height="473" loading="lazy" decoding="async"></figure>
@@ -256,15 +303,35 @@
       <h2 class="tit">Colina de Laranjeiras, <em>Serra</em>.</h2>
       <dl class="onde-dl">
         <div><dt>Endereço</dt><dd id="o-end">Av. Mestre Álvaro, Colina de Laranjeiras, Serra, ES · CEP 29167-083</dd></div>
-        <div><dt>Horário</dt><dd id="o-hor">Segunda a sexta, das 8h às 22h</dd></div>
+        <div><dt>Horário</dt><dd id="o-hor">Segunda a sexta, das 8h às 22h · sábado e domingo fechado</dd></div>
         <div><dt>Telefone</dt><dd><a id="o-tel" href="tel:+5527999886073">(27) 99988-6073</a></dd></div>
       </dl>
-      <p class="onde-links"><a class="link" id="o-mapa" href="https://www.google.com/maps/place/?q=place_id:ChIJ0RzaVEgfuAARIXnAPXdp5h8" target="_blank" rel="noopener">Abrir no mapa</a><a class="link" href="https://www.instagram.com/studioarthursantana/" target="_blank" rel="noopener">Instagram</a></p>
+      <p class="onde-links"><a class="link" id="o-mapa" href="https://www.google.com/maps/place/?q=place_id:ChIJ0RzaVEgfuAARIXnAPXdp5h8" target="_blank" rel="noopener">Abrir no mapa</a></p>
+    </div>
+  </div>
+  <div class="rod-inst">
+    <div class="rod-col rod-marca">
+      <p class="rod-tit">Studio Orofacial – Clínica Odontológica</p>
+      <p>EPAO-2405</p>
+      <p class="rod-rt">Responsável técnico: a informar pela clínica · CRO-ES: a informar</p>
+    </div>
+    <nav class="rod-col rod-nav" aria-label="Rodapé">
+      <p class="rod-rot">Navegação</p>
+      <a href="#inicio" data-ir>Início</a>
+      <a href="#clinica" data-ir>A clínica</a>
+      <a href="#tratamentos" data-ir>Tratamentos</a>
+      <a href="#avaliacoes" data-ir>Avaliações</a>
+      <a href="#onde" data-ir>Onde e quando</a>
+    </nav>
+    <div class="rod-col rod-nav">
+      <p class="rod-rot">Canais</p>
+      <a href="https://www.instagram.com/studioarthursantana/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJ0RzaVEgfuAARIXnAPXdp5h8" target="_blank" rel="noopener">Ficha no Google</a>
     </div>
   </div>
   <div class="rod-linhas">
-    <p class="rod-rt">Responsável técnico: a informar pela clínica · CRO-ES: a informar · EPAO-2405</p>
-    <p>© 2026 Studio Orofacial · Clínica odontológica em Serra, ES</p>
+    <p>© 2026 Studio Orofacial – Clínica Odontológica</p>
+    <a href="#inicio" data-ir>Voltar ao início</a>
   </div>
   <p class="rod-nome" aria-hidden="true"><span>Studio <em>Orofacial</em></span></p>
 </footer>
@@ -279,9 +346,12 @@
       <h2 class="ficha-nome" id="f-nome" tabindex="-1"></h2>
       <p class="ficha-desc" id="f-desc"></p>
       <ul class="ficha-dest" id="f-dest"></ul>
+      <div class="ficha-met" id="f-met" hidden><p class="ficha-met-tit">Sobre o tratamento</p><p id="f-met-txt"></p></div>
       <p class="ficha-preco"><b id="f-preco">Sob consulta</b><span>O valor é definido na consulta, junto com o seu plano.</span></p>
-      <p class="ficha-nota" id="f-nota"></p>
-      <a class="btn btn-petroleo" id="f-wa" href="https://wa.me/5527999886073" target="_blank" rel="noopener">Agendar este tratamento</a>
+      <div class="ficha-acao">
+        <a class="btn btn-petroleo" id="f-wa" href="https://wa.me/5527999886073" target="_blank" rel="noopener">Agendar este tratamento</a>
+        <p class="ficha-nota" id="f-nota"></p>
+      </div>
     </div>
   </div>
   <button class="ficha-x redondo" id="f-x" type="button" aria-label="Fechar"><i></i><i></i></button>
@@ -295,7 +365,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="js/data.js?v=23"></script>
-<script src="js/main.js?v=23"></script>
+<script src="js/data.js?v=25"></script>
+<script src="js/main.js?v=25"></script>
 </body>
 </html>

@@ -110,7 +110,7 @@
     menu.classList.toggle('ativo', !!alvo);
     if (alvo) pilulaMenu.style.transform = `translateX(${alvo.offsetLeft}px)`;
   }
-  const mapaSecao = { inicio: 'inicio', manifesto: 'inicio', tratamentos: 'tratamentos', avaliacoes: 'avaliacoes', agendar: 'agendar', onde: 'onde' };
+  const mapaSecao = { inicio: 'inicio', manifesto: 'inicio', clinica: 'clinica', tratamentos: 'tratamentos', avaliacoes: 'avaliacoes', agendar: 'agendar', onde: 'onde' };
   const ioSecao = new IntersectionObserver((ents) => {
     ents.forEach((en) => { if (en.isIntersecting) marcarSecao(mapaSecao[en.target.id] || en.target.id); });
   }, { rootMargin: '-45% 0px -50% 0px' });
@@ -140,6 +140,39 @@
   /* =============================================================== implante 3D: quadros pré-renderizados */
   const N = 96, capa = $('#inicio'), palco = $('#palco'), canvas = $('#imp-canvas'), poster = $('#imp-poster');
   const capaTxt = $('#capa-txt'), passosEl = $('#passos'), passos = $$('li', passosEl);
+  // o texto da montagem: as frases acendem em sequência e ficam acesas até a abertura sair (só a tela larga as esconde antes)
+  const impTxt = $('#imp-txt'), frases = $$('.fr', impTxt);
+  const marcarFrases = (p) => {
+    impTxt.classList.toggle('vivo', p > 0.2);
+    const n = p > 0.7 ? 3 : p > 0.45 ? 2 : p > 0.2 ? 1 : 0;
+    frases.forEach((s, j) => { s.classList.toggle('on', j < n); s.classList.toggle('agora', j === n - 1); });
+  };
+  // na tela estreita o texto é uma faixa que sobe por cima da abertura no fim do trilho: a montagem termina antes dela
+  const faixaImp = () => (getComputedStyle(impTxt).position === 'sticky' ? 0 : impTxt.offsetHeight);
+  // ao lado do implante só quando a tela é larga e o bloco inteiro cabe acima do horizonte (senão vira a faixa)
+  const blocoImp = $('.imp-bloco', impTxt), planeta = $('#planeta');
+  function decidirLado() {
+    const antes = raiz.classList.contains('imp-lado'), margemAntes = impTxt.style.marginTop;
+    impTxt.style.marginTop = '';
+    raiz.classList.add('imp-lado');
+    const cabe = innerWidth > 1000 && blocoImp.offsetTop + blocoImp.offsetHeight + 24 <= planeta.offsetTop;
+    raiz.classList.toggle('imp-lado', cabe);
+    if (!cabe) {
+      blocoImp.style.transform = ''; blocoImp.style.opacity = '';
+      // trecho preso (montagem + faixa subindo) em até 1,45 tela: a montagem fica com o que sobra (no mínimo 0,6 tela)
+      const ih = innerHeight, sobra = Math.max(0, capa.offsetHeight - ih);
+      impTxt.style.marginTop = `${Math.round(Math.max(0.6 * ih, 1.45 * ih - sobra - impTxt.offsetHeight))}px`;
+    }
+    return antes !== cabe || margemAntes !== impTxt.style.marginTop;
+  }
+  // saída da cena: o bloco fica parado abaixo da barra do topo e se apaga até o horizonte chegar embaixo dele
+  // (nunca passa por trás da barra de vidro)
+  const saidaImp = () => Math.max(40, planeta.offsetTop - (blocoImp.offsetTop + blocoImp.offsetHeight) - 8);
+  function sairBloco(s) {
+    if (!raiz.classList.contains('imp-lado')) return;
+    blocoImp.style.transform = s.progress > 0 ? `translateY(${(s.progress * saidaImp()).toFixed(1)}px)` : '';
+    blocoImp.style.opacity = s.progress > 0 ? String(Math.max(0, 1 - s.progress).toFixed(3)) : '';
+  }
   const pastaQ = estreito ? 720 : 1280;
   const srcQ = (i) => `assets/implante/${pastaQ}/q${String(i + 1).padStart(3, '0')}.webp`;
   const imgs = new Array(N).fill(null), pronto = new Array(N).fill(false);
@@ -183,8 +216,17 @@
     const fimQ = String(N).padStart(3, '0');   // sem rolagem presa: o implante aparece montado, de pé no horizonte
     poster.srcset = `assets/implante/720/q${fimQ}.webp 720w, assets/implante/1280/q${fimQ}.webp 1280w`; poster.src = `assets/implante/1280/q${fimQ}.webp`;
   } else {
-    marcarPasso(0); ajustar(canvas);
-    addEventListener('resize', () => { ajustar(canvas); qDesenhado = -2; desenhar(); });
+    marcarPasso(0); ajustar(canvas); decidirLado();
+    // no celular a barra de endereço muda só a altura ao rolar: aí não se refaz a conta (a página não pula)
+    let tLado = 0, larguraLado = innerWidth;
+    const toque = matchMedia('(pointer: coarse)').matches;
+    addEventListener('resize', () => {
+      ajustar(canvas); qDesenhado = -2; desenhar();
+      if (toque && innerWidth === larguraLado) return;
+      larguraLado = innerWidth;
+      clearTimeout(tLado); tLado = setTimeout(() => { if (decidirLado()) ST.refresh(); }, 200);
+    });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => { if (decidirLado()) ST.refresh(); });
     // sem pin: a abertura é sticky dentro do trilho (CSS); a linha do tempo só lê o progresso.
     // O texto sobe e sai por cima (sem sumir no lugar); o implante sobe de trás do planeta e se monta.
     // começo: a coroa fica logo abaixo da linha do horizonte (escondida atrás do planeta); fim: o implante inteiro acima dele
@@ -192,10 +234,10 @@
     G.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: '#capa-trilho', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true,
+        trigger: '#capa-trilho', start: 'top top', end: () => `bottom bottom+=${faixaImp()}`, scrub: true, invalidateOnRefresh: true,
         onUpdate: (s) => {
           const p = s.progress, f = fase(p);
-          qAlvo = Math.round(f * (N - 1)); desenhar(); marcarPasso(f);
+          qAlvo = Math.round(f * (N - 1)); desenhar(); marcarPasso(f); marcarFrases(p);
           capa.classList.toggle('andou', p > 0.03); passosEl.classList.toggle('vivos', p > 0.2);
         },
       },
@@ -203,6 +245,7 @@
       .fromTo(capaTxt, { y: 0 }, { y: () => -(capaTxt.offsetTop + capaTxt.offsetHeight + 40), ease: 'power1.in', duration: 0.32 }, 0)
       .fromTo(palco, { yPercent: yIni }, { yPercent: yFim, ease: 'power2.out', duration: 0.45 }, 0)
       .to({}, { duration: 0.55 }, 0.45);
+    ST.create({ trigger: '#capa-trilho', start: 'bottom bottom', end: () => `bottom bottom-=${saidaImp()}`, invalidateOnRefresh: true, onUpdate: sairBloco, onLeave: sairBloco, onLeaveBack: sairBloco });
   }
   // o texto da abertura aparece quando as fontes chegam (até lá fica debaixo do carregamento)
   (doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve()).then(() => raiz.classList.remove('carregando'));
@@ -360,6 +403,7 @@
     const nome = $('#f-nome'); nome.textContent = it.nome; porPalavra(nome, 'pw', true);
     $('#f-desc').textContent = it.desc;
     $('#f-dest').innerHTML = it.destaques.map((d) => `<li>${d}</li>`).join('');
+    $('#f-met').hidden = !it.metodo; $('#f-met-txt').textContent = it.metodo || '';
     $('#f-preco').textContent = D.preco;
     $('#f-nota').textContent = D.notaEspecialidades;
     $('#f-foto').innerHTML = foto(it, '(max-width: 760px) 100vw, 460px', 'eager');
@@ -604,6 +648,12 @@
       [['.k1', -90], ['.k2', -160], ['.k3', -50]].forEach(([s, d]) => G.fromTo(s, { y: 60 }, { y: d, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'bottom top', scrub: true } }));
       G.fromTo('.nota-fio', { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power2.out', stagger: 0.18, scrollTrigger: { trigger: '.manifesto', start: 'top 55%', once: true } });
     }
+    // a clínica: o título sobe por palavra, o círculo gira para o lugar, a placa de mármore chega e as tecnologias entram uma a uma
+    titulo('.clinica');
+    G.fromTo('.cl-foto', { rotate: -14, scale: 0.86 }, { rotate: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.cl-foto', start: 'top bottom', end: 'center 60%', scrub: true } });
+    G.fromTo('.cl-placa', { y: 70 }, { y: 0, ease: 'none', scrollTrigger: { trigger: '.cl-placa', start: 'top bottom', end: 'top 45%', scrub: true } });
+    G.fromTo('.cl-tec li', { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: '.cl-tec', start: 'top bottom', once: true } });
+    G.fromTo('.cl-dia li', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.cl-dia', start: 'top bottom', once: true } });
     // tratamentos: o painel cresce ao chegar, o título sobe por palavra e a galeria passa diante de quem olha
     G.fromTo('.trat-painel', { scale: 0.94, y: 50 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '.trat', start: 'top bottom', end: 'top 25%', scrub: true } });
     titulo('.trat');
@@ -618,10 +668,12 @@
     // agendar: o cartão cresce ao chegar e a foto gira para o lugar
     titulo('.agendar');
     G.fromTo('.ag-card', { scale: 0.9, y: 60 }, { scale: 1, y: 0, ease: 'none', scrollTrigger: { trigger: '.agendar', start: 'top bottom', end: 'top 50%', scrub: true } });
-    G.fromTo('.ag-circulo img', { scale: 1.3, rotate: -12 }, { scale: 1, rotate: 0, ease: 'none', scrollTrigger: { trigger: '.agendar', start: 'top bottom', end: 'bottom top', scrub: true } });
+    // os passos da primeira avaliação entram um a um, como uma trilha
+    G.fromTo('.ag-passos li', { x: 28, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '.ag-passos', start: 'top bottom', once: true } });
     // rodapé: a fachada aproxima e o nome gigante sobe
     titulo('.rod');
     G.fromTo('.onde-foto img', { scale: 1.06 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.rod', start: 'top bottom', end: 'center center', scrub: true } });
+    G.fromTo('.rod-col', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '.rod-inst', start: 'top bottom', once: true } });
     G.fromTo('.rod-nome span', { yPercent: 60 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.rod-nome', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(() => ST.refresh());
   }
