@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR" data-modo="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio Orofacial | Clínica odontológica em Serra, ES</title>
+<meta name="description" content="Clínica odontológica em Colina de Laranjeiras, Serra. Implantes, próteses, lentes de contato, facetas, ortodontia e harmonização facial. Atendimento de segunda a sexta, das 8h às 22h.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071D22">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Studio Orofacial">
+<meta property="og:title" content="Studio Orofacial | Clínica odontológica em Serra, ES">
+<meta property="og:description" content="Seu tratamento bucal, conduzido com segurança. Colina de Laranjeiras, Serra.">
+<meta property="og:image" content="https://tdda1.github.io/studio-orofacial-pxjjcc/assets/og.jpg">
+<meta property="og:url" content="https://tdda1.github.io/studio-orofacial-pxjjcc/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var m=localStorage.getItem("sof-modo");if(m==="escuro"||m==="claro")document.documentElement.setAttribute("data-modo",m);if(sessionStorage.getItem("sof-vinheta"))document.documentElement.classList.add("ja-viu")}catch(e){}var h=document.documentElement;if(!matchMedia("(prefers-reduced-motion: reduce)").matches)h.classList.add("mov");if(matchMedia("(pointer: fine)").matches)h.classList.add("mouse");h.classList.add("carregando");setTimeout(function(){h.classList.remove("carregando")},3000)</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401&f[]=switzer@400,500,600&display=swap&v=studio-orofacial" rel="stylesheet">
+<link rel="preload" as="image" href="assets/implante/1280/q001.webp" imagesrcset="assets/implante/720/q001.webp 720w, assets/implante/1280/q001.webp 1280w" imagesizes="(max-width: 760px) 300px, 520px">
+<link rel="stylesheet" href="css/style.css?v=22">
+<noscript><style>.vinheta{display:none}</style></noscript>
+</head>
+<body>
+
+<!-- carregamento + vinheta: o nome sobe da máscara com o progresso real; o implante se abre nas três peças;
+     o disco petróleo vira o planeta do horizonte da abertura -->
+<div class="vinheta" id="vinheta">
+  <i class="vi-disco" id="vi-disco" aria-hidden="true"></i>
+  <div class="vi-carga" id="vi-carga" aria-hidden="true">
+    <p class="vi-nome"><span class="vi-mask"><span class="vi-sobe">Studio <em>Orofacial</em></span></span></p>
+    <div class="vi-base"><span class="vi-etq">Clínica odontológica · Serra, ES</span><span class="vi-cont" id="vi-cont">000</span></div>
+    <i class="vi-barra"><b id="vi-barra"></b></i>
+  </div>
+  <canvas class="vi-canvas" id="vi-canvas" aria-hidden="true"></canvas>
+  <p class="vi-pecas" id="vi-pecas" aria-hidden="true"><span>pino</span><span>conector</span><span>coroa</span></p>
+  <button class="vi-pular" id="vi-pular" type="button">Pular</button>
+</div>
+
+<!-- cursor próprio (só com mouse): uma pílula de luz que vira rótulo -->
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-txt"></span></div>
+
+<a class="pular" href="#tratamentos">Pular para os tratamentos</a>
+
+<header class="topo" id="topo">
+  <div class="topo-barra">
+    <a class="marca" href="#inicio" data-ir aria-label="Studio Orofacial, início">STUDIO <span>OROFACIAL</span></a>
+    <nav class="menu" id="menu" aria-label="Seções">
+      <i class="menu-pilula" id="menu-pilula" aria-hidden="true"></i>
+      <a href="#tratamentos" data-ir data-sec="tratamentos">Tratamentos</a>
+      <a href="#avaliacoes" data-ir data-sec="avaliacoes">Avaliações</a>
+      <a href="#onde" data-ir data-sec="onde">Onde e quando</a>
+    </nav>
+    <div class="topo-acoes">
+      <button class="modo" id="modo" type="button" aria-label="Usar a versão clara">
+        <svg class="ic-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="ic-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn-topo" id="cta-topo" href="#agendar" data-ir>Agendar<span class="so-largo">avaliação</span></a>
+      <button class="abre-menu" id="abre-menu" type="button" aria-expanded="false" aria-controls="painel" aria-label="Abrir menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- menu do celular: tela cheia, itens entrando em sequência -->
+<div class="painel" id="painel" hidden>
+  <nav aria-label="Menu">
+    <a href="#inicio" data-ir data-sec="inicio"><small>01</small>Início</a>
+    <a href="#tratamentos" data-ir data-sec="tratamentos"><small>02</small>Tratamentos</a>
+    <a href="#avaliacoes" data-ir data-sec="avaliacoes"><small>03</small>Avaliações</a>
+    <a href="#onde" data-ir data-sec="onde"><small>04</small>Onde e quando</a>
+  </nav>
+</div>
+
+<main id="conteudo">
+
+<!-- 1. ABERTURA: centralizada; o implante nasce de trás do horizonte e se monta com a rolagem -->
+<div class="capa-trilho" id="capa-trilho">
+<section class="capa" id="inicio" data-secao>
+  <div class="grade" aria-hidden="true"><i class="g-v g-1"></i><i class="g-v g-2"></i><i class="g-h"></i><b class="marca-c c-1"></b><b class="marca-c c-2"></b></div>
+  <div class="capa-txt" id="capa-txt">
+    <p class="selo"><i aria-hidden="true"></i>Clínica odontológica · Serra, ES</p>
+    <h1 class="capa-h1"><span class="linha"><span class="sobe">Seu tratamento bucal,</span></span> <span class="linha"><span class="sobe">conduzido com <em class="brilho-txt">segurança</em>.</span></span></h1>
+    <p class="capa-p">Implantes, próteses e avaliação especializada em Colina de Laranjeiras.</p>
+    <!-- um botão só, de exploração (o agendar fica no topo, sem repetir) -->
+    <div class="capa-btns">
+      <a class="btn btn-perola capa-explorar" href="#tratamentos" data-ir data-cursor="Explorar">Ver tratamentos</a>
+    </div>
+  </div>
+  <div class="palco" id="palco">
+    <img class="imp-poster" id="imp-poster" src="assets/implante/1280/q001.webp" srcset="assets/implante/720/q001.webp 720w, assets/implante/1280/q001.webp 1280w" sizes="(max-width: 760px) 300px, 520px" alt="Ilustração em 3D de um implante dentário: o pino, o conector e a coroa, que se encaixam ao rolar a página" width="1280" height="1280">
+    <canvas class="imp-canvas" id="imp-canvas" aria-hidden="true"></canvas>
+  </div>
+  <ol class="passos" id="passos">
+    <li data-passo="0"><b>01</b><span>Pino</span><small>fica no osso, no lugar da raiz</small></li>
+    <li data-passo="1"><b>02</b><span>Conector</span><small>liga o pino à coroa</small></li>
+    <li data-passo="2"><b>03</b><span>Coroa</span><small>a parte que aparece no sorriso</small></li>
+  </ol>
+  <div class="planeta" id="planeta" aria-hidden="true"></div>
+  <dl class="nums">
+    <div><dt>nota no Google</dt><dd>5,0</dd></div>
+    <div><dt>avaliações</dt><dd>2.011</dd></div>
+  </dl>
+  <p class="rolar" aria-hidden="true"><i></i>role para montar</p>
+</section>
+</div>
+
+<!-- faixa que corre com os seis tratamentos (decorativa) -->
+<div class="faixa" id="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa-trilho"></div></div>
+
+<!-- 2. MANIFESTO: a frase da parede da recepção, palavra por palavra, com a clínica em cápsulas anotadas -->
+<section class="manifesto" id="manifesto" data-secao>
+  <div class="grade" aria-hidden="true"><i class="g-v g-1"></i><i class="g-v g-2"></i><b class="marca-c c-1"></b><b class="marca-c c-2"></b></div>
+  <figure class="capsula k1"><img src="assets/fotos/capa-recepcao-700.webp" srcset="assets/fotos/capa-recepcao-700.webp 700w, assets/fotos/capa-recepcao-1100.webp 1100w" sizes="(max-width: 760px) 118px, 250px" alt="Recepção da clínica com o nome Studio Orofacial na parede de cimento" width="700" height="993" loading="lazy" decoding="async"><figcaption class="nota-fio">recepção</figcaption></figure>
+  <figure class="capsula k2"><img src="assets/fotos/capa-estante-600.webp" srcset="assets/fotos/capa-estante-600.webp 600w, assets/fotos/capa-estante-900.webp 900w" sizes="(max-width: 760px) 92px, 200px" alt="Corredor com estante iluminada e porta de ferro trabalhada" width="600" height="1067" loading="lazy" decoding="async"><figcaption class="nota-fio">corredor</figcaption></figure>
+  <figure class="capsula k3"><img src="assets/fotos/capa-cafe-600.webp" srcset="assets/fotos/capa-cafe-600.webp 600w, assets/fotos/capa-cafe-900.webp 900w" sizes="(max-width: 760px) 104px, 200px" alt="Café de cortesia servido com chocolates, ao lado do símbolo da clínica em acrílico" width="600" height="1067" loading="lazy" decoding="async"><figcaption class="nota-fio">café de cortesia</figcaption></figure>
+  <h2 class="mani-txt" id="mani-txt">Aqui começa o seu novo <em>sorriso</em>.</h2>
+</section>
+
+<!-- 3. TRATAMENTOS: painel grande com a galeria curva para arrastar -->
+<section class="trat" id="tratamentos" data-secao>
+  <div class="trat-painel">
+    <div class="trat-cab">
+      <div>
+        <p class="etq">Tratamentos</p>
+        <h2 class="tit">Do implante ao sorriso <em>pronto</em>.</h2>
+      </div>
+      <div class="trat-lado">
+        <div class="caps" id="caps" role="group" aria-label="Capítulos dos tratamentos"><i class="caps-pilula" id="caps-pilula" aria-hidden="true"></i></div>
+        <p class="nota-esp" id="nota-esp">Especialidades e profissionais a confirmar com a clínica.</p>
+      </div>
+    </div>
+    <div class="anel-palco" id="anel-palco" data-cursor="Arraste">
+      <div class="anel" id="anel"></div>
+    </div>
+    <div class="anel-ctrl">
+      <button class="redondo" id="anel-ant" type="button" aria-label="Girar para o tratamento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5c-3.5 2.2-6 4.6-6 7s2.5 4.8 6 7"/></svg></button>
+      <p class="anel-dica" aria-hidden="true"><b id="anel-conta">01</b> / 06 · arraste para girar</p>
+      <button class="redondo" id="anel-prox" type="button" aria-label="Girar para o próximo tratamento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5c3.5 2.2 6 4.6 6 7s-2.5 4.8-6 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AVALIAÇÕES: o que o Google destaca, sem transcrever (regra do CFO), em bolhas para arrastar -->
+<section class="prova" id="avaliacoes" data-secao>
+  <div class="prova-cab">
+    <p class="etq">Avaliações no Google</p>
+    <h2 class="tit">Quem chega pelas avaliações, <em>fica</em>.</h2>
+    <p class="prova-p">Os temas que o Google destaca no que as pessoas escrevem sobre a clínica.</p>
+    <a class="link" href="https://www.google.com/maps/place/?q=place_id:ChIJ0RzaVEgfuAARIXnAPXdp5h8" target="_blank" rel="noopener">Ver na ficha do Google</a>
+  </div>
+  <div class="bolhas" id="bolhas" role="region" aria-label="Temas das avaliações; role para o lado" tabindex="0" data-cursor="Arraste"></div>
+  <!-- o mesmo sinal da vitrine: setas e "arraste" (some quando todas as bolhas cabem) -->
+  <div class="bolhas-ctrl" id="bolhas-ctrl">
+    <button class="redondo" id="bolhas-ant" type="button" aria-label="Ver os temas anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5c-3.5 2.2-6 4.6-6 7s2.5 4.8 6 7"/></svg></button>
+    <p class="anel-dica" id="bolhas-dica" aria-hidden="true">arraste para ver os temas</p>
+    <button class="redondo" id="bolhas-prox" type="button" aria-label="Ver mais temas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5c3.5 2.2 6 4.6 6 7s-2.5 4.8-6 7"/></svg></button>
+  </div>
+  <p class="prova-data">Temas, nota e total conferidos na ficha do Google em 16/12/2026.</p>
+  <div class="rep-aval" id="rep-aval" hidden></div>
+</section>
+
+<!-- 5. AGENDAR: formulário em etapas que monta a mensagem e abre o WhatsApp -->
+<section class="agendar" id="agendar" data-secao>
+  <div class="ag-card">
+    <div class="ag-intro">
+      <p class="etq">Pelo WhatsApp da clínica</p>
+      <h2 class="tit">A avaliação começa com uma <em>conversa</em>.</h2>
+      <p class="ag-p">Escolha o tratamento e o período: a mensagem sai pronta para você enviar.</p>
+      <figure class="ag-circulo"><img src="assets/fotos/fecho-circulo-880.webp" alt="Chocolates sobre o guardanapo com o símbolo da clínica, na bandeja de cortesia" width="880" height="876" loading="lazy" decoding="async"></figure>
+      <p class="ag-privado">Nada fica guardado no site.</p>
+    </div>
+    <form class="ag-form" id="ag-form" novalidate>
+      <ol class="ag-trilha" aria-hidden="true"><li>O quê</li><li>Quando</li><li>Nome</li><li>Confirmar</li></ol>
+      <i class="ag-progresso" aria-hidden="true"><b id="ag-barra"></b></i>
+      <fieldset class="ag-passo" data-passo="0"><legend>O que você procura?</legend><div class="ag-opcoes" id="ag-oque"></div></fieldset>
+      <fieldset class="ag-passo" data-passo="1" hidden><legend>Qual período fica melhor?</legend><div class="ag-opcoes" id="ag-quando"></div><p class="ag-nota">De segunda a sexta, das 8h às 22h.</p></fieldset>
+      <fieldset class="ag-passo" data-passo="2" hidden><legend>Como a clínica pode chamar você?</legend><label class="ag-campo"><span>Seu nome</span><input id="ag-nome" name="nome" type="text" autocomplete="given-name" maxlength="60" required></label></fieldset>
+      <fieldset class="ag-passo" data-passo="3" hidden><legend>Confira a mensagem</legend><blockquote class="ag-msg" id="ag-msg"></blockquote><a class="btn btn-petroleo" id="ag-wa" href="https://wa.me/5527999886073" target="_blank" rel="noopener">Abrir o WhatsApp</a></fieldset>
+      <p class="ag-erro" id="ag-erro" role="alert"></p>
+      <div class="ag-nav"><button type="button" class="ag-voltar" id="ag-voltar" hidden>Voltar</button><button type="submit" class="btn btn-petroleo" id="ag-seguir">Continuar</button></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- 6. RODAPÉ: onde e quando, contato, redes, responsável técnico e o nome gigante -->
+<footer class="rod" id="onde" data-secao>
+  <div class="rod-grade">
+    <figure class="onde-foto"><img src="assets/fotos/onde-fachada-800.webp" srcset="assets/fotos/onde-fachada-800.webp 800w, assets/fotos/onde-fachada-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 560px" alt="Letreiro da clínica na fachada: Studio Orofacial, clínica odontológica" width="800" height="473" loading="lazy" decoding="async"></figure>
+    <div class="onde-txt">
+      <p class="etq">Onde e quando</p>
+      <h2 class="tit">Colina de Laranjeiras, <em>Serra</em>.</h2>
+      <dl class="onde-dl">
+        <div><dt>Endereço</dt><dd id="o-end">Av. Mestre Álvaro, Colina de Laranjeiras, Serra, ES · CEP 29167-083</dd></div>
+        <div><dt>Horário</dt><dd id="o-hor">Segunda a sexta, das 8h às 22h</dd></div>
+        <div><dt>Telefone</dt><dd><a id="o-tel" href="tel:+5527999886073">(27) 99988-6073</a></dd></div>
+      </dl>
+      <p class="onde-links"><a class="link" id="o-mapa" href="https://www.google.com/maps/place/?q=place_id:ChIJ0RzaVEgfuAARIXnAPXdp5h8" target="_blank" rel="noopener">Abrir no mapa</a><a class="link" href="https://www.instagram.com/studioarthursantana/" target="_blank" rel="noopener">Instagram</a></p>
+    </div>
+  </div>
+  <div class="rod-linhas">
+    <p class="rod-rt">Responsável técnico: a informar pela clínica · CRO-ES: a informar · EPAO-2405</p>
+    <p>© 2026 Studio Orofacial · Clínica odontológica em Serra, ES</p>
+  </div>
+  <p class="rod-nome" aria-hidden="true"><span>Studio <em>Orofacial</em></span></p>
+</footer>
+
+<!-- DETALHE DO TRATAMENTO: a carta da frente se expande até a tela cheia; endereço #id -->
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-nome" hidden>
+  <i class="ficha-placa" id="ficha-placa" aria-hidden="true"></i>
+  <div class="ficha-in" id="ficha-in" data-lenis-prevent>
+    <figure class="ficha-foto" id="f-foto"></figure>
+    <div class="ficha-txt">
+      <p class="etq" id="f-cap"></p>
+      <h2 class="ficha-nome" id="f-nome" tabindex="-1"></h2>
+      <p class="ficha-desc" id="f-desc"></p>
+      <ul class="ficha-dest" id="f-dest"></ul>
+      <p class="ficha-preco"><b id="f-preco">Sob consulta</b><span>O valor é definido na consulta, junto com o seu plano.</span></p>
+      <p class="ficha-nota" id="f-nota"></p>
+      <a class="btn btn-petroleo" id="f-wa" href="https://wa.me/5527999886073" target="_blank" rel="noopener">Agendar este tratamento</a>
+    </div>
+  </div>
+  <button class="ficha-x redondo" id="f-x" type="button" aria-label="Fechar"><i></i><i></i></button>
+  <nav class="ficha-nav" aria-label="Outros tratamentos">
+    <button class="fn fn-ant" type="button" id="f-ant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5c-3.5 2.2-6 4.6-6 7s2.5 4.8 6 7"/></svg><span><small>Anterior</small><b id="f-ant-nome"></b></span></button>
+    <div class="fn-prog" aria-hidden="true"><span id="f-conta">01 / 06</span><i><b id="f-prog"></b></i></div>
+    <button class="fn fn-prox" type="button" id="f-prox"><span><small>Próximo</small><b id="f-prox-nome"></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5c3.5 2.2 6 4.6 6 7s-2.5 4.8-6 7"/></svg></button>
+  </nav>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/data.js?v=22"></script>
+<script src="js/main.js?v=22"></script>
+</body>
+</html>
